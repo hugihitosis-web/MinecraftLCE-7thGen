@@ -1,0 +1,29 @@
+name: Build PC Debug
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Debug x64
+        env:
+          CL: /D_CRT_NO_VA_START_VALIDATION /D_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS
+        run: msbuild MinecraftPC.sln /p:Configuration=Debug /p:Platform=x64 /p:PlatformToolset=v142 /m
+
+      - name: Upload Debug Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinecraftPC-x64-Debug
+          path: |
+            **/*.exe
+            **/*.dll
+            !**/.git/**
