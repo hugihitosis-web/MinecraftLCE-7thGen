@@ -15,7 +15,7 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Build Debug x64
-        run: msbuild MinecraftPC.sln /p:Configuration=Debug /p:Platform=x64 /m
+        run: msbuild MinecraftPC.sln /p:Configuration=Debug /p:Platform=x64 /p:PlatformToolset=v143 /m
 
       - name: Upload Debug Build
         uses: actions/upload-artifact@v4
